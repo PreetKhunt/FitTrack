@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../models/activity.dart';
 import '../models/daily_summary.dart';
@@ -65,7 +66,7 @@ class ActivityRepository {
 
       _initialized = true;
     } catch (e) {
-      print('Error initializing ActivityRepository: $e');
+      debugPrint('Error initializing ActivityRepository: $e');
       rethrow;
     }
   }
@@ -141,7 +142,7 @@ class ActivityRepository {
       }
       return _profiles!.get('profile') ?? UserProfile.defaultProfile();
     } catch (e) {
-      print('Error getting user profile: $e');
+      debugPrint('Error getting user profile: $e');
       return UserProfile.defaultProfile();
     }
   }
@@ -154,7 +155,7 @@ class ActivityRepository {
       }
       await _profiles!.put('profile', profile);
     } catch (e) {
-      print('Error saving user profile: $e');
+      debugPrint('Error saving user profile: $e');
       rethrow;
     }
   }

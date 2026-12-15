@@ -25,7 +25,7 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
   final _secondaryValueController = TextEditingController();
   final _notesController = TextEditingController();
   final VitalsService _vitalsService = VitalsService();
-  
+
   DateTime _selectedDateTime = DateTime.now();
   String? _measurementType; // For blood glucose
   String _temperatureUnit = 'celsius'; // For temperature
@@ -141,7 +141,9 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white,
+                          ),
                         ),
                       )
                     : const Text(
@@ -169,9 +171,7 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       decoration: InputDecoration(
         labelText: _getValueLabel(),
         suffixText: widget.vitalType.unit,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         filled: true,
         fillColor: Colors.grey[50],
       ),
@@ -198,9 +198,7 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       decoration: InputDecoration(
         labelText: 'Diastolic Pressure',
         suffixText: 'mmHg',
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         filled: true,
         fillColor: Colors.grey[50],
       ),
@@ -226,37 +224,34 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       children: [
         const Text(
           'Measurement Type',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: RadioListTile<String>(
-                title: const Text('Fasting'),
-                value: 'fasting',
-                groupValue: _measurementType,
-                onChanged: (value) {
-                  setState(() => _measurementType = value);
-                },
-                contentPadding: EdgeInsets.zero,
+        RadioGroup<String>(
+          groupValue: _measurementType,
+          onChanged: (value) {
+            if (value != null) {
+              setState(() => _measurementType = value);
+            }
+          },
+          child: const Row(
+            children: [
+              Expanded(
+                child: RadioListTile<String>(
+                  title: Text('Fasting'),
+                  value: 'fasting',
+                  contentPadding: EdgeInsets.zero,
+                ),
               ),
-            ),
-            Expanded(
-              child: RadioListTile<String>(
-                title: const Text('Post-meal'),
-                value: 'post-meal',
-                groupValue: _measurementType,
-                onChanged: (value) {
-                  setState(() => _measurementType = value);
-                },
-                contentPadding: EdgeInsets.zero,
+              Expanded(
+                child: RadioListTile<String>(
+                  title: Text('Post-meal'),
+                  value: 'post-meal',
+                  contentPadding: EdgeInsets.zero,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -268,37 +263,34 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       children: [
         const Text(
           'Temperature Unit',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: RadioListTile<String>(
-                title: const Text('Celsius (°C)'),
-                value: 'celsius',
-                groupValue: _temperatureUnit,
-                onChanged: (value) {
-                  setState(() => _temperatureUnit = value!);
-                },
-                contentPadding: EdgeInsets.zero,
+        RadioGroup<String>(
+          groupValue: _temperatureUnit,
+          onChanged: (value) {
+            if (value != null) {
+              setState(() => _temperatureUnit = value);
+            }
+          },
+          child: const Row(
+            children: [
+              Expanded(
+                child: RadioListTile<String>(
+                  title: Text('Celsius (°C)'),
+                  value: 'celsius',
+                  contentPadding: EdgeInsets.zero,
+                ),
               ),
-            ),
-            Expanded(
-              child: RadioListTile<String>(
-                title: const Text('Fahrenheit (°F)'),
-                value: 'fahrenheit',
-                groupValue: _temperatureUnit,
-                onChanged: (value) {
-                  setState(() => _temperatureUnit = value!);
-                },
-                contentPadding: EdgeInsets.zero,
+              Expanded(
+                child: RadioListTile<String>(
+                  title: Text('Fahrenheit (°F)'),
+                  value: 'fahrenheit',
+                  contentPadding: EdgeInsets.zero,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -324,10 +316,7 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
                 children: [
                   const Text(
                     'Date & Time',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
                   ),
                   Text(
                     DateFormat('MMM d, yyyy • HH:mm').format(_selectedDateTime),
@@ -353,9 +342,7 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
       decoration: InputDecoration(
         labelText: 'Notes (optional)',
         hintText: 'Add any additional notes...',
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         filled: true,
         fillColor: Colors.grey[50],
       ),
@@ -474,7 +461,9 @@ class _AddVitalReadingSheetState extends State<AddVitalReadingSheet> {
         timestamp: _selectedDateTime,
         notes: _notesController.text.isEmpty ? null : _notesController.text,
         measurementType: _measurementType,
-        unit: widget.vitalType == VitalType.bodyTemperature ? _temperatureUnit : null,
+        unit: widget.vitalType == VitalType.bodyTemperature
+            ? _temperatureUnit
+            : null,
       );
 
       await _vitalsService.saveReading(reading);

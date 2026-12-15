@@ -70,14 +70,13 @@ class _VitalsDashboardScreenState extends State<VitalsDashboardScreen> {
             icon: Icon(_hasPermission ? Icons.health_and_safety : Icons.health_and_safety_outlined),
             onPressed: () async {
               final granted = await _healthConnect.requestPermissions();
+              if (!context.mounted) return;
               setState(() => _hasPermission = granted);
               if (granted) {
                 _loadVitals();
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Health Connect permissions granted')),
-                  );
-                }
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Health Connect permissions granted')),
+                );
               }
             },
             tooltip: 'Health Connect Permissions',

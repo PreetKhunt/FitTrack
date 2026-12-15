@@ -20,7 +20,7 @@ class StepCounterScreen extends StatefulWidget {
   const StepCounterScreen({super.key});
 
   @override
-  _StepCounterScreenState createState() => _StepCounterScreenState();
+  State<StepCounterScreen> createState() => _StepCounterScreenState();
 }
 
 class _StepCounterScreenState extends State<StepCounterScreen> {

@@ -25,13 +25,14 @@ class ActivityAdapter extends TypeAdapter<Activity> {
       steps: fields[5] as int,
       heartPoints: fields[6] as int,
       type: fields[7] as ActivityType,
+      calories: fields[8] as double?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Activity obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -47,7 +48,9 @@ class ActivityAdapter extends TypeAdapter<Activity> {
       ..writeByte(6)
       ..write(obj.heartPoints)
       ..writeByte(7)
-      ..write(obj.type);
+      ..write(obj.type)
+      ..writeByte(8)
+      ..write(obj.calories);
   }
 
   @override

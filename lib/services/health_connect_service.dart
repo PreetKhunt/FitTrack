@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 import '../models/vital_reading.dart';
 
@@ -23,7 +24,7 @@ class HealthConnectService {
       _isAuthorized = await _health.requestAuthorization(_types);
       return _isAuthorized;
     } catch (e) {
-      print('Error requesting permissions: $e');
+      debugPrint('Error requesting permissions: $e');
       return false;
     }
   }
@@ -137,7 +138,7 @@ class HealthConnectService {
         timestamp: point.dateTo,
       )).toList()..sort((a, b) => b.timestamp.compareTo(a.timestamp));
     } catch (e) {
-      print('Error fetching HRV history: $e');
+      debugPrint('Error fetching HRV history: $e');
       return [];
     }
   }
@@ -159,7 +160,7 @@ class HealthConnectService {
       }
       return totalSteps;
     } catch (e) {
-      print('Error fetching steps: $e');
+      debugPrint('Error fetching steps: $e');
       return 0;
     }
   }
@@ -182,7 +183,7 @@ class HealthConnectService {
       data.sort((a, b) => b.dateTo.compareTo(a.dateTo));
       return data.first;
     } catch (e) {
-      print('Error fetching $type: $e');
+      debugPrint('Error fetching $type: $e');
       return null;
     }
   }

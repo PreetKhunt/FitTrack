@@ -8,7 +8,7 @@ class DailyStepTracker extends StatefulWidget {
   const DailyStepTracker({super.key});
 
   @override
-  _DailyStepTrackerState createState() => _DailyStepTrackerState();
+  State<DailyStepTracker> createState() => _DailyStepTrackerState();
 }
 
 class _DailyStepTrackerState extends State<DailyStepTracker> {

@@ -18,7 +18,7 @@ FitTrack is a Flutter app for tracking daily movement and keeping a personal jou
 
 ### Requirements
 
-- Flutter SDK 3.0 or newer
+- Flutter SDK 3.32 or newer
 - Dart 3.0 or newer
 - Android Studio or another Flutter-compatible IDE
 - An Android device or emulator; a physical device is recommended for pedometer testing

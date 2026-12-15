@@ -262,7 +262,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         fontSize: 15, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
                 Text(
-                    '${activity.distance.toStringAsFixed(2)} km • ${activity.durationMinutes} min',
+                    '${activity.distance.toStringAsFixed(2)} km • ${activity.durationMinutes} min'
+                    '${activity.calories == null ? '' : ' • ${activity.calories!.toStringAsFixed(0)} cal'}',
                     style: TextStyle(color: Colors.grey[600], fontSize: 13)),
                 const SizedBox(height: 6),
                 Row(
@@ -334,7 +335,7 @@ class _AddActivitySheetState extends State<_AddActivitySheet> {
     final startTime = DateTime(_date.year, _date.month, _date.day, _time.hour, _time.minute);
     final duration = int.tryParse(_durationController.text) ?? 0;
     final steps = int.tryParse(_stepsController.text) ?? 0;
-    final calories = double.tryParse(_caloriesController.text) ?? 0.0;
+    final calories = double.tryParse(_caloriesController.text);
     final endTime = startTime.add(Duration(minutes: duration));
     final distance = steps * 0.0008;
     final heartPoints = (distance * 2).round();
@@ -348,6 +349,7 @@ class _AddActivitySheetState extends State<_AddActivitySheet> {
       steps: steps,
       heartPoints: heartPoints,
       type: _type,
+      calories: calories,
     );
 
     await widget.repository.saveActivity(activity);

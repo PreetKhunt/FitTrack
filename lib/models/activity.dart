@@ -28,6 +28,9 @@ class Activity extends HiveObject {
   @HiveField(7)
   final ActivityType type;
 
+  @HiveField(8)
+  final double? calories;
+
   Activity({
     required this.id,
     required this.name,
@@ -37,6 +40,7 @@ class Activity extends HiveObject {
     required this.steps,
     required this.heartPoints,
     required this.type,
+    this.calories,
   });
 
   int get durationMinutes => endTime.difference(startTime).inMinutes;

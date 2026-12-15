@@ -597,23 +597,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
-                RadioListTile(
-                  title: const Text('Male'),
-                  value: 'Male',
+                RadioGroup<String>(
                   groupValue: selected,
-                  onChanged: (v) => setState(() => selected = v!),
-                ),
-                RadioListTile(
-                  title: const Text('Female'),
-                  value: 'Female',
-                  groupValue: selected,
-                  onChanged: (v) => setState(() => selected = v!),
-                ),
-                RadioListTile(
-                  title: const Text('Other'),
-                  value: 'Other',
-                  groupValue: selected,
-                  onChanged: (v) => setState(() => selected = v!),
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => selected = value);
+                    }
+                  },
+                  child: const Column(
+                    children: [
+                      RadioListTile<String>(
+                        title: Text('Male'),
+                        value: 'Male',
+                      ),
+                      RadioListTile<String>(
+                        title: Text('Female'),
+                        value: 'Female',
+                      ),
+                      RadioListTile<String>(
+                        title: Text('Other'),
+                        value: 'Other',
+                      ),
+                    ],
+                  ),
                 ),
                 ElevatedButton(
                   onPressed: () async {

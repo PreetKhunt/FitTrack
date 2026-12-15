@@ -7,7 +7,8 @@ class StepCounterWithErrorHandling extends StatefulWidget {
   const StepCounterWithErrorHandling({super.key});
 
   @override
-  _StepCounterWithErrorHandlingState createState() => _StepCounterWithErrorHandlingState();
+  State<StepCounterWithErrorHandling> createState() =>
+      _StepCounterWithErrorHandlingState();
 }
 
 class _StepCounterWithErrorHandlingState extends State<StepCounterWithErrorHandling> {
