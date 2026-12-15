@@ -64,6 +64,21 @@ ios/                      # iOS runner
 test/                     # Flutter tests
 ```
 
+## Additional app
+
+This repository also contains a separate Flutter app in
+[`fitness_tracker/`](fitness_tracker/README.md). It is an Android-focused
+step-tracking app with local Hive storage; its setup, architecture, and APK
+instructions are documented in that folder's README.
+
+To run it from the repository root:
+
+```bash
+cd fitness_tracker
+flutter pub get
+flutter run
+```
+
 ## Notes
 
 - Calorie and distance figures are estimates derived from steps; they are not measured values.
