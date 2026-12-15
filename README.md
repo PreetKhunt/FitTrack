@@ -369,4 +369,4 @@ Issues and pull requests are welcome. Before opening a pull request:
 
 FitTrack is distributed under the [MIT License](LICENSE).
 
-Created by [Preet Khunt](https://github.com/PreetKhunt). The repository's second Flutter app is documented in [`fitness_tracker/README.md`](./fitness_tracker/README.md).
+Made By Preet <3!
