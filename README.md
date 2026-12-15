@@ -1,104 +1,83 @@
-# 🏃‍♂️ FitTrack - Beginner Fitness App
+# FitTrack
 
-A simple, clean fitness tracking app built with Flutter for beginners.
+FitTrack is a Flutter app for tracking daily movement and keeping a personal journal of activities and health readings. It brings step counts, activity summaries, and vital metrics together in one place.
 
-## ✨ Features
+## Features
 
-- **Step Counter**: Real-time step tracking using phone sensors
-- **Calorie Calculator**: Automatic calculation (steps × 0.04)
-- **Distance Tracker**: Shows distance in kilometers (steps × 0.0008)
-- **Clean UI**: Material Design with cards and icons
-- **Real-time Updates**: Live data as you walk
+- **Live step tracking** using the device pedometer, with activity-recognition permission.
+- **Daily activity summary** with step count, estimated calories, and estimated distance.
+- **Activity journal** with daily summaries, recent activity history, and manual activity entry.
+- **Vitals dashboard** for viewing readings such as heart rate, blood pressure, blood oxygen, blood glucose, body temperature, respiratory rate, and heart-rate variability.
+- **Manual vital entry** and detailed history screens for selected metrics.
+- **Health Connect integration on Android** to read health data after the user grants access.
+- **Local persistence** for activity summaries, profile data, and manually recorded vitals.
 
-## 🚀 How to Run
+> FitTrack is a personal tracking tool, not a medical device. Health readings and estimates should not be used for diagnosis or treatment.
 
-### Prerequisites
-- Flutter SDK installed
-- Android device or emulator
-- VS Code with Flutter extension
+## Getting started
 
-### Steps
-1. **Clone/Download** this project
-2. **Open terminal** in project folder
-3. **Install dependencies:**
-   ```bash
-   flutter pub get
-   ```
-4. **Connect Android device** (enable USB debugging)
-5. **Run the app:**
-   ```bash
-   flutter run
-   ```
+### Requirements
 
-## 📱 How It Works
+- Flutter SDK 3.0 or newer
+- Dart 3.0 or newer
+- Android Studio or another Flutter-compatible IDE
+- An Android device or emulator; a physical device is recommended for pedometer testing
 
-### 1. **Permission Request**
-- App asks for "Physical Activity" permission
-- Required to access step counter sensor
+### Run locally
 
-### 2. **Step Counting**
-- Uses phone's built-in pedometer sensor
-- Updates in real-time as you walk
-- Calculates calories and distance automatically
-
-### 3. **UI Components**
-- **Header**: Shows "Today's Activity"
-- **Cards**: Display steps, calories, distance
-- **Icons**: Visual indicators for each metric
-- **Motivation**: Encouraging message at bottom
-
-## 🔧 Code Structure
-
+```bash
+git clone https://github.com/PreetKhunt/FitTrack.git
+cd FitTrack
+flutter pub get
+flutter run
 ```
+
+For step tracking, grant the app's **Physical activity** permission when prompted. Sensor availability and background step behavior depend on the device and operating system.
+
+## Health data and sign-in setup
+
+- On Android, Health Connect data is optional. Install/configure Health Connect as needed, then grant FitTrack access from the Vitals screen. Available readings depend on the health sources connected to the device.
+- Firebase is initialized at startup. Configure Firebase for the platforms you intend to run and keep platform configuration files and signing credentials out of public commits when they contain private project information.
+- Google Sign-In in the current implementation is supported on Android only. Other platforms should use the available Firebase authentication options.
+
+## Tech stack
+
+- **Flutter / Dart** for the cross-platform application
+- **Riverpod** for step-tracking state and providers
+- **Pedometer** and **permission_handler** for sensor access and permission requests
+- **Hive** for activity, daily-summary, and profile storage
+- **SharedPreferences** for vital-reading storage
+- **Health** package for Health Connect data access
+- **Firebase Core / Firebase Auth / Google Sign-In** for Firebase setup and Android Google authentication
+
+## Project layout
+
+```text
 lib/
-├── main.dart          # Main app entry point
-└── (single file app)
-
-android/
-└── app/src/main/
-    └── AndroidManifest.xml  # Permissions
+├── main.dart             # App initialization and bottom navigation
+├── models/               # Activity, daily summary, profile, and vital models
+├── screens/              # Home, journal, profile, and vitals screens
+├── services/             # Step tracking, persistence, auth, and health data
+└── widgets/              # Reusable activity and vital UI
+android/                  # Android app and Health Connect permissions
+ios/                      # iOS runner
+test/                     # Flutter tests
 ```
 
-## 📚 For Beginners
+## Notes
 
-### Key Concepts Learned:
-- **StatefulWidget**: For dynamic data updates
-- **StreamSubscription**: Listening to sensor data
-- **Permission Handling**: Requesting device permissions
-- **Material Design**: Cards, colors, shadows
-- **State Management**: Using setState()
+- Calorie and distance figures are estimates derived from steps; they are not measured values.
+- Health Connect readings require compatible data sources and explicit user permission. FitTrack may show no reading when no source has supplied data.
+- The app requests Android activity-recognition permission to access step counting.
 
-### Important Methods:
-- `initState()`: Runs when screen loads
-- `dispose()`: Cleanup when screen closes
-- `setState()`: Updates UI with new data
-- `build()`: Creates the visual interface
+## Useful commands
 
-## 🎯 Formulas Used
+```bash
+flutter pub get
+flutter analyze
+flutter test
+```
 
-- **Calories**: `steps × 0.04`
-- **Distance**: `steps × 0.0008 km`
+## License
 
-## 🔒 Permissions
-
-- **ACTIVITY_RECOGNITION**: Required for step counting on Android
-
-## 🎨 Design
-
-- **Colors**: Blue theme with green/orange/blue accents
-- **Layout**: Single column with cards
-- **Typography**: Clear, readable fonts
-- **Spacing**: Consistent padding and margins
-
-## 🚀 Next Steps
-
-To enhance this app, you could add:
-- Daily step goals
-- Weekly/monthly charts
-- Data persistence
-- Dark mode
-- Multiple fitness metrics
-
----
-
-Made by Preet
+See [LICENSE](LICENSE).
